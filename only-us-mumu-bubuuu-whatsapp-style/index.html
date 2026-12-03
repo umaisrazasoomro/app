@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#fff5f8" />
+  <title>Only Us — Mumu & Bubuuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <main id="loginView" class="login-screen">
+    <section class="login-card">
+      <div class="logo-heart">♥</div>
+      <div class="eyebrow">A PRIVATE SPACE FOR TWO</div>
+      <h1>Only <em>Us.</em></h1>
+      <p class="intro">A little corner of the internet, made just for Mumu & Bubuuu.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Enter your email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="login-button" type="submit"><span>♥</span> Enter our little world <b>→</b></button>
+      </form>
+      <div class="private-note">♡ &nbsp; PRIVATE LOGIN · ONLY TWO ACCOUNTS</div>
+    </section>
+    <div class="login-footer">MADE WITH LOVE BY MUMU & BUBUUU</div>
+  </main>
+
+  <main id="chatView" class="chat-layout hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">♥</div><div><strong>Only Us</strong><small>Mumu & Bubuuu</small></div></div>
+      <div class="sidebar-art"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="big-heart">♥</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div>
+      <div class="quote"><span>A LITTLE REMINDER</span><p>“You're my favourite hello and my hardest goodbye.”</p></div>
+      <div class="sidebar-bottom"><span class="lock-label">♧ &nbsp; OUR PRIVATE SPACE</span><button id="logoutBtn" class="logout">Sign out ↗</button></div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <button id="mobileBack" class="mobile-back" type="button" aria-label="Back">‹</button>
+        <div class="avatar">♥<i></i></div>
+        <div class="person"><h2 id="partnerName">Bubuuu</h2><p><i></i> Private chat · just us two</p></div>
+        <button id="chatMenuBtn" class="icon-btn" type="button" aria-label="Chat options">⋮</button>
+        <div id="chatMenu" class="chat-menu hidden">
+          <button id="clearChatBtn" type="button">Clear chat for me</button>
+          <button id="deleteChatBtn" type="button" class="danger">Delete chat for both</button>
+          <button id="exportChatBtn" type="button">Export conversation</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages">
+        <div class="welcome">
+          <div class="welcome-icon">♡</div>
+          <strong>Your little world starts here.</strong>
+          <p>No noise, no crowd. Just Mumu and Bubuuu.</p>
+        </div>
+        <div id="messageList"></div>
+        <div id="bottomAnchor"></div>
+      </div>
+
+      <div id="emojiTray" class="emoji-tray hidden" aria-label="Quick emojis">
+        <button type="button">❤️</button><button type="button">🥰</button><button type="button">😘</button><button type="button">😍</button><button type="button">💕</button><button type="button">🫶</button><button type="button">😂</button><button type="button">✨</button>
+      </div>
+      <div class="attachment-preview hidden" id="attachmentPreview"></div>
+      <form id="messageForm" class="composer">
+        <div class="composer-box">
+          <button id="heartBtn" type="button" class="emoji-button" title="Choose emoji" aria-label="Choose emoji">☺</button>
+          <input id="messageInput" type="text" maxlength="4000" placeholder="Message…" autocomplete="off">
+          <label class="attach-btn" title="Attach photo or file">＋<input id="fileInput" type="file" accept="image/*" hidden></label>
+          <button id="recordBtn" type="button" class="record-btn" title="Record voice note" aria-label="Record voice note">🎙</button>
+          <button class="send-button" type="submit" aria-label="Send message">➤</button>
+        </div>
+        <div class="composer-hint" id="composerHint">Messages are private to Mumu & Bubuuu · ♥</div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Supabase browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
